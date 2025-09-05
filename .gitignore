@@ -1,0 +1,5 @@
+*.[aod]
+/very_real_engine
+compile_commands.json
+/.cache/
+vgcore*
