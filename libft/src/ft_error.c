@@ -6,7 +6,7 @@
 /*   By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/05 06:26:07 by uanglade          #+#    #+#             */
-/*   Updated: 2025/09/05 06:39:01 by uanglade         ###   ########.fr       */
+/*   Updated: 2025/09/08 02:17:38 by uanglade         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ void    ft_error(char const *file, uint32_t line, char const *msg, ...)
 	char    *str;
 	va_list ap;
 
+	str = NULL;
 	if (!msg)
 		return (ft_fprintf(2, "Error: %s:%d\n", file, line), (void)0);
 	va_start(ap, msg);

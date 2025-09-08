@@ -6,7 +6,7 @@
 #    By: tmatis <tmatis@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2021/07/14 10:00:31 by tmatis            #+#    #+#              #
-#    Updated: 2025/09/05 07:07:42 by uanglade         ###   ########.fr        #
+#    Updated: 2025/09/08 04:14:32 by uanglade         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,10 +17,10 @@
 
 NAME	= very_real_engine
 CC 		= gcc
-CFLAGS	+= -Wall -Wextra -Werror
+CFLAGS	+= -DDEBUG -g3#-Wall -Wextra -Werror
 DFLAGS	= -MMD -MF $(@:.o=.d)
 LDFLAGS	= -L./lib/ -L./libft
-LDLIBS	= -lft -ljansson -lm -lcimgui -lvulkan
+LDLIBS	= -lft -ljansson -lm -lcimgui -lvulkan -lglfw
 AUTHOR	= uanglade
 DATE	= 05/09/2025
 
@@ -42,7 +42,7 @@ SRCS = gltf_loader/gltf_accessors.c gltf_loader/gltf_buffers.c \
 	gltf_loader/gltf_meshes.c gltf_loader/gltf_nodes.c \
 	gltf_loader/gltf_nodes2.c gltf_loader/gltf_primitives.c \
 	gltf_loader/gltf_scenes.c gltf_loader/utils.c gltf_loader/utils2.c \
-	main.c math/fclamp.c math/fequal.c math/ffract.c math/flerp.c \
+	main.c math/clamp.c math/fequal.c math/ffract.c math/flerp.c \
 	math/frad.c math/fswap.c math/mat/mat2/fmat2_det.c \
 	math/mat/mat2/fmat2_fill.c math/mat/mat2/fmat2_identity.c \
 	math/mat/mat2/fmat2_inv.c math/mat/mat2/fmat2_mulv.c \
@@ -83,7 +83,9 @@ SRCS = gltf_loader/gltf_accessors.c gltf_loader/gltf_buffers.c \
 	math/vec/vec3/fvec3_sub.c math/vec/vec3/to_fvec3.c \
 	math/vec/vec4/fvec4_distance.c math/vec/vec4/fvec4_fill.c \
 	math/vec/vec4/fvec4_norm.c math/vec/vec4/fvec4_normalize.c \
-	math/vec/vec4/fvec4_print.c renderer/destroy.c renderer/init.c
+	math/vec/vec4/fvec4_print.c renderer/destroy.c renderer/init.c \
+	renderer/instance.c renderer/logic_device.c renderer/physical_device.c \
+	renderer/swap_chain.c renderer/validation_layers.c renderer/window.c
 ##end: SRCS
 
 ################################################################################

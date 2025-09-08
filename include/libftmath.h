@@ -6,7 +6,7 @@
 /*   By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 05:17:02 by uanglade          #+#    #+#             */
-/*   Updated: 2025/07/14 19:06:56 by uanglade         ###   ########.fr       */
+/*   Updated: 2025/09/08 05:04:27 by uanglade         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,13 @@
 
 // SCALAR
 
-float	flerp(float from, float to, float t);
-float	fclamp(float a, float min, float max);
-bool	fequal(float a, float b, float eps);
-void	fswap(float *a, float *b);
-float	frad(float r);
-float	ffract(float f);
+float		flerp(float from, float to, float t);
+float		fclamp(float a, float min, float max);
+bool		fequal(float a, float b, float eps);
+void		fswap(float *a, float *b);
+float		frad(float r);
+float		ffract(float f);
+uint32_t	iclamp(uint32_t a, uint32_t min, uint32_t max);
 
 // VEC2
 

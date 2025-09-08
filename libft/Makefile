@@ -6,7 +6,7 @@
 #    By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/05 06:07:32 by uanglade          #+#    #+#              #
-#    Updated: 2025/09/05 06:30:34 by uanglade         ###   ########.fr        #
+#    Updated: 2025/09/08 02:16:09 by uanglade         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,7 @@ SRC = src/ft_atoi.c src/ft_bzero.c src/ft_calloc.c src/ft_error.c \
 
 OBJ = $(SRC:%.c=%.o)
 DEPS = $(SRC:%.c=%.d)
-CFLAGS += -Wall -Wextra -Werror
+CFLAGS += -Wall -Wextra -Werror -DDEBUG
 INCFLAGS = $(INC:%=-I%)
 DEPSFLAGS = -MT '$*.o $*.d' -MMD -MP -MF $*.d
 
