@@ -6,7 +6,7 @@
 #    By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/05 06:07:32 by uanglade          #+#    #+#              #
-#    Updated: 2025/09/08 02:16:09 by uanglade         ###   ########.fr        #
+#    Updated: 2025/09/11 15:42:04 by uanglade         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,25 +15,25 @@ LIBFT_PATH = libft
 CC = gcc
 INC = ./include/
 ##begin: SRC
-SRC = src/ft_atoi.c src/ft_bzero.c src/ft_calloc.c src/ft_error.c \
-	src/ft_free.c src/ft_isalnum.c src/ft_isalpha.c src/ft_isascii.c \
-	src/ft_isdigit.c src/ft_isprint.c src/ft_itoa.c src/ft_lstadd_back.c \
+SRC = src/ft_atoi.c src/ft_bzero.c src/ft_calloc.c src/ft_free.c \
+	src/ft_isalnum.c src/ft_isalpha.c src/ft_isascii.c src/ft_isdigit.c \
+	src/ft_isprint.c src/ft_itoa.c src/ft_lstadd_back.c \
 	src/ft_lstadd_front.c src/ft_lstclear.c src/ft_lstdelone.c \
 	src/ft_lstiter.c src/ft_lstlast.c src/ft_lstmap.c src/ft_lstnew.c \
 	src/ft_lstsize.c src/ft_memchr.c src/ft_memcmp.c src/ft_memcpy.c \
 	src/ft_memmove.c src/ft_memset.c src/ft_memset32.c src/ft_memset64.c \
 	src/ft_printf.c src/ft_putchar.c src/ft_putendl.c src/ft_putnbr.c \
-	src/ft_putnbr_base.c src/ft_putstr.c src/ft_realloc.c src/ft_split.c \
-	src/ft_strchr.c src/ft_strcmp.c src/ft_strdup.c src/ft_striteri.c \
-	src/ft_strjoin.c src/ft_strlcat.c src/ft_strlcpy.c src/ft_strlen.c \
-	src/ft_strmapi.c src/ft_strncmp.c src/ft_strndup.c src/ft_strnstr.c \
-	src/ft_strrchr.c src/ft_strtrim.c src/ft_substr.c src/ft_tolower.c \
-	src/ft_toupper.c
+	src/ft_putnbr_base.c src/ft_putstr.c src/ft_readbin.c src/ft_readfile.c \
+	src/ft_realloc.c src/ft_split.c src/ft_strchr.c src/ft_strcmp.c \
+	src/ft_strdup.c src/ft_striteri.c src/ft_strjoin.c src/ft_strlcat.c \
+	src/ft_strlcpy.c src/ft_strlen.c src/ft_strmapi.c src/ft_strncmp.c \
+	src/ft_strndup.c src/ft_strnstr.c src/ft_strrchr.c src/ft_strtrim.c \
+	src/ft_substr.c src/ft_tolower.c src/ft_toupper.c
 ##end: SRC
 
 OBJ = $(SRC:%.c=%.o)
 DEPS = $(SRC:%.c=%.d)
-CFLAGS += -Wall -Wextra -Werror -DDEBUG
+CFLAGS += -Wall -Wextra -Werror -DDEBUG -g
 INCFLAGS = $(INC:%=-I%)
 DEPSFLAGS = -MT '$*.o $*.d' -MMD -MP -MF $*.d
 

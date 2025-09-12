@@ -6,7 +6,7 @@
 /*   By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 04:58:04 by uanglade          #+#    #+#             */
-/*   Updated: 2025/06/18 19:19:32 by uanglade         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:46:14 by uanglade         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ static bool	get_childrens(json_t *node_json, t_node *node, t_helper *helper)
 	{
 		children = json_array_get(childrens, i);
 		if (json_integer_value(children) >= helper->node_count)
-			return (ft_error(__FILE__, __LINE__, "childrn wrng val\n"), false);
+			return (ERROR("childrn wrng val\n"), false);
 		node->childrens[i] = &helper->nodes[json_integer_value(children)];
 	}
 	return (true);
@@ -43,7 +43,7 @@ static bool	get_node(json_t *node_json, t_node *node, t_helper *helper)
 
 	name = json_object_get(node_json, "name");
 	if (!json_is_string(name))
-		return (ft_error(__FILE__, __LINE__, "gltf parsing error"), false);
+		return (ERROR("gltf parsing error"), false);
 	mesh = json_object_get(node_json, "mesh");
 	if (json_object_get(node_json, "matrix"))
 	{
@@ -73,11 +73,11 @@ bool	get_nodes(t_helper *helper)
 
 	nodes = json_object_get(helper->file, "nodes");
 	if (!json_is_array(nodes))
-		return (ft_error(__FILE__, __LINE__, "gltf parsing error"), false);
+		return (ERROR("gltf parsing error"), false);
 	i = -1;
 	helper->nodes = ft_calloc(json_array_size(nodes), sizeof(t_node));
 	if (!helper->nodes)
-		return (ft_error(__FILE__, __LINE__, "malloc fail"), false);
+		return (ERROR("malloc fail"), false);
 	helper->node_count = json_array_size(nodes);
 	while (++i < helper->node_count)
 	{

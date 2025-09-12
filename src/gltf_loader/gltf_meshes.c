@@ -6,7 +6,7 @@
 /*   By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 07:06:14 by uanglade          #+#    #+#             */
-/*   Updated: 2025/09/05 05:47:24 by uanglade         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:46:11 by uanglade         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static bool	get_indices(t_accessor a, t_mesh *m)
 	m->indices = ft_realloc(m->indices, m->index_count, a.count
 			+ m->index_count, sizeof(uint32_t));
 	if (!m->indices)
-		return (ft_error(__FILE__, __LINE__, "malloc fail"), false);
+		return (ERROR("malloc fail"), false);
 	if (a.component_type == UNSIGNED_SHORT)
 	{
 		i = -1;
@@ -35,7 +35,7 @@ static bool	get_indices(t_accessor a, t_mesh *m)
 				= (uint32_t) *((uint32_t *)a.data + i) + m->vertex_count;
 	}
 	else
-		return (ft_error(__FILE__, __LINE__, "ind incor comp type\n"), false);
+		return (ERROR("ind incor comp type\n"), false);
 	return (m->index_count += a.count, true);
 }
 
@@ -51,7 +51,7 @@ static bool	get_vertices(t_accessor acc[4], int32_t mat, t_mesh *m)
 			acc[2].count + m->vertex_count, sizeof(uint32_t));
 	if (!m->vertices.normals || !m->vertices.uvs
 		|| !m->vertices.positions || !m->vertices.samplers)
-		return (ft_error(__FILE__, __LINE__, "malloc fail"), false);
+		return (ERROR("malloc fail"), false);
 	ft_memcpy(m->vertices.positions + m->vertex_count, acc[0].data,
 		acc[0].count * 3 * sizeof(float));
 	ft_memcpy(m->vertices.normals + m->vertex_count, acc[1].data,
@@ -74,10 +74,10 @@ static bool	get_mesh(json_t *mesh_json, t_mesh *mesh, t_helper *helper)
 
 	name = json_object_get(mesh_json, "name");
 	if (!json_is_string(name))
-		return (ft_error(__FILE__, __LINE__, "glt parsing error"), false);
+		return (ERROR("glt parsing error"), false);
 	primitives = json_object_get(mesh_json, "primitives");
 	if (!json_is_array(primitives))
-		return (ft_error(__FILE__, __LINE__, "glt parsing error"), false);
+		return (ERROR("glt parsing error"), false);
 	i = -1;
 	while (++i < json_array_size(primitives))
 	{
@@ -96,10 +96,10 @@ bool	get_meshes(t_helper *helper)
 
 	meshes = json_object_get(helper->file, "meshes");
 	if (!json_is_array(meshes))
-		return (ft_error(__FILE__, __LINE__, "glt parsing error"), false);
+		return (ERROR("glt parsing error"), false);
 	helper->meshes = ft_calloc(json_array_size(meshes), sizeof(t_mesh));
 	if (!helper->meshes)
-		return (ft_error(__FILE__, __LINE__, "malloc fail"), false);
+		return (ERROR("malloc fail"), false);
 	helper->mesh_count = json_array_size(meshes);
 	i = -1;
 	while (++i < helper->mesh_count)

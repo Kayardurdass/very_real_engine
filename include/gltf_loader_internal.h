@@ -6,7 +6,7 @@
 /*   By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 01:54:55 by uanglade          #+#    #+#             */
-/*   Updated: 2025/09/05 05:46:33 by uanglade         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:44:55 by uanglade         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include <unistd.h>
 # include <stdio.h>
 # include <stdlib.h>
+# include "utils.h"
 
 typedef enum e_accessor_component_type
 {

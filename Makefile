@@ -83,9 +83,11 @@ SRCS = gltf_loader/gltf_accessors.c gltf_loader/gltf_buffers.c \
 	math/vec/vec3/fvec3_sub.c math/vec/vec3/to_fvec3.c \
 	math/vec/vec4/fvec4_distance.c math/vec/vec4/fvec4_fill.c \
 	math/vec/vec4/fvec4_norm.c math/vec/vec4/fvec4_normalize.c \
-	math/vec/vec4/fvec4_print.c renderer/destroy.c renderer/init.c \
-	renderer/instance.c renderer/logic_device.c renderer/physical_device.c \
-	renderer/swap_chain.c renderer/validation_layers.c renderer/window.c
+	math/vec/vec4/fvec4_print.c renderer/command.c renderer/destroy.c \
+	renderer/format.c renderer/graphics_pipeline.c renderer/image.c \
+	renderer/init.c renderer/instance.c renderer/logic_device.c \
+	renderer/physical_device.c renderer/swap_chain.c \
+	renderer/validation_layers.c renderer/window.c
 ##end: SRCS
 
 ################################################################################

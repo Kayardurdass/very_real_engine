@@ -6,7 +6,7 @@
 /*   By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 01:50:48 by uanglade          #+#    #+#             */
-/*   Updated: 2025/06/05 16:35:14 by uanglade         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:46:44 by uanglade         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ char	*get_dir_path(const char *path)
 		return (ft_strdup("./"));
 	ret = ft_strdup(path);
 	if (!ret)
-		return (ft_error(__FILE__, __LINE__, "malloc fail"), NULL);
+		return (ERROR("malloc fail"), NULL);
 	*(ft_strrchr(ret, '/') + 1) = 0;
 	return (ret);
 }

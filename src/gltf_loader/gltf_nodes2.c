@@ -6,7 +6,7 @@
 /*   By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/05 16:43:38 by uanglade          #+#    #+#             */
-/*   Updated: 2025/06/05 16:45:22 by uanglade         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:46:17 by uanglade         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,13 @@ static bool	from_json_to_vecn(json_t *json, float *v, size_t n)
 	json_t	*elem;
 
 	if (json_array_size(json) != n)
-		return (ft_error(__FILE__, __LINE__, "gltf parsing error"), false);
+		return (ERROR("gltf parsing error"), false);
 	i = -1;
 	while (++i < n)
 	{
 		elem = json_array_get(json, i);
 		if (!json_is_number(elem))
-			return (ft_error(__FILE__, __LINE__, "gltf parsing error"), false);
+			return (ERROR("gltf parsing error"), false);
 		v[i] = json_number_value(elem);
 	}
 	return (true);
@@ -67,7 +67,7 @@ bool	get_matrix_transform(json_t *node_json, t_node *node)
 		return (true);
 	count = json_array_size(matrix);
 	if (count != 16)
-		return (ft_error(__FILE__, __LINE__, "node's matrix error\n"), false);
+		return (ERROR("node's matrix error\n"), false);
 	i = -1;
 	while (++i < 4)
 	{

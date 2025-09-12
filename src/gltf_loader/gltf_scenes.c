@@ -6,7 +6,7 @@
 /*   By: uanglade <uanglade@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 04:02:44 by uanglade          #+#    #+#             */
-/*   Updated: 2025/06/05 01:36:50 by uanglade         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:46:40 by uanglade         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,19 +41,19 @@ static bool	get_scene(json_t *scene_json, t_scene *scene, t_helper *helper)
 
 	name = json_object_get(scene_json, "name");
 	if (!json_is_string(name))
-		return (ft_error(__FILE__, __LINE__, "gltf parsing error"), false);
+		return (ERROR("gltf parsing error"), false);
 	nodes = json_object_get(scene_json, "nodes");
 	if (!json_is_array(nodes))
-		return (ft_error(__FILE__, __LINE__, "gltf parsing error"), false);
+		return (ERROR("gltf parsing error"), false);
 	scene->childrens = ft_calloc(json_array_size(nodes), sizeof(t_node));
 	if (!scene->childrens)
-		return (ft_error(__FILE__, __LINE__, "malloc error"), false);
+		return (ERROR("malloc error"), false);
 	scene->children_count = 0;
 	while (scene->children_count < json_array_size(nodes))
 	{
 		node = json_array_get(nodes, scene->children_count);
 		if (!json_is_integer(node))
-			return (ft_error(__FILE__, __LINE__, "gltf parsing er"), false);
+			return (ERROR("gltf parsing er"), false);
 		scene->childrens[scene->children_count++]
 			= &helper->nodes[json_integer_value(node)];
 	}
@@ -68,8 +68,7 @@ bool	get_scenes(t_helper *helper)
 
 	scenes = json_object_get(helper->file, "scenes");
 	if (!json_is_array(scenes))
-		return (ft_error(__FILE__, __LINE__, "gltf parsing error:\
-			no scenes object or not an array"), false);
+		return (ERROR("gltf parsing error: no scenes object or not an array"), false);
 	helper->scene_count = json_array_size(scenes);
 	scene = json_array_get(scenes, 0);
 	helper->scene.nodes = helper->nodes;
